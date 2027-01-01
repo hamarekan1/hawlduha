@@ -190,20 +190,22 @@
 
         .top-bar {
             position: relative; z-index: 15; display: flex; align-items: center; justify-content: space-between;
-            padding: 10px 14px; width: 100%; max-width: 500px; margin: 0 auto; flex-shrink: 0; gap: 6px;
+            padding: 10px 12px; width: 100%; max-width: 520px; margin: 0 auto; flex-shrink: 0; gap: 5px;
         }
         .icon-btn {
-            width: 39px; height: 39px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+            width: 37px; height: 37px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
             color: var(--text-main); flex-shrink: 0; cursor: pointer;
         }
         .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
         .mode-switch-pill {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 0 13px; height: 39px; border-radius: 999px;
-            font-size: 0.77rem; font-weight: 800; color: var(--text-main); cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 0 11px; height: 37px; border-radius: 999px;
+            font-size: 0.73rem; font-weight: 800; color: var(--text-main); cursor: pointer; white-space: nowrap;
         }
-        .mode-switch-pill svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+        .mode-switch-pill svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; flex-shrink: 0; }
+        .quran-pill { border-color: var(--glass-border); background: linear-gradient(145deg, rgba(255,255,255,0.14), var(--accent-soft)); }
+        .quran-pill svg { stroke: var(--accent-2); }
 
         #tasbihView { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; }
         #focusView { display: none; flex-direction: column; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; padding: 10px 14px 12px; gap: 8px; }
@@ -341,7 +343,6 @@
             box-shadow: 0 4px 16px var(--accent-glow);
         }
 
-        /* FIXED FULL SCROLLABLE DUA CARD (Fixes Issue #1) */
         .focus-dua-card {
             position: relative; z-index: 12; border-radius: 22px; padding: 11px 14px;
             display: flex; flex-direction: column; text-align: center; gap: 6px;
@@ -350,71 +351,45 @@
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), inset 0 0 22px var(--accent-soft);
             overflow: hidden;
         }
-        .focus-dua-card .focus-dua-scroll {
-            touch-action: pan-y;
-            overscroll-behavior: contain;
-        }
+        .focus-dua-card .focus-dua-scroll { touch-action: pan-y; overscroll-behavior: contain; }
         body.focus-mode[data-focus-theme="gold_rush"] {
-            --bg-main: #120b02;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #784508 0%, #2a1502 58%, #0c0601 92%);
+            --bg-main: #120b02; --bg-gradient: radial-gradient(circle at 50% 35%, #784508 0%, #2a1502 58%, #0c0601 92%);
             --accent: #facc15; --accent-2: #fef08a; --accent-glow: rgba(250, 204, 21, 0.58); --accent-soft: rgba(250, 204, 21, 0.18);
         }
         body.focus-mode[data-focus-theme="sapphire_neon"] {
-            --bg-main: #020b1f;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #0b4fa8 0%, #051c47 60%, #020714 92%);
+            --bg-main: #020b1f; --bg-gradient: radial-gradient(circle at 50% 35%, #0b4fa8 0%, #051c47 60%, #020714 92%);
             --accent: #38bdf8; --accent-2: #bae6fd; --accent-glow: rgba(56, 189, 248, 0.58); --accent-soft: rgba(56, 189, 248, 0.18);
         }
         body.focus-mode[data-focus-theme="emerald_aura"] {
-            --bg-main: #021610;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #0a6e4f 0%, #042b20 60%, #010d09 92%);
+            --bg-main: #021610; --bg-gradient: radial-gradient(circle at 50% 35%, #0a6e4f 0%, #042b20 60%, #010d09 92%);
             --accent: #34d399; --accent-2: #fde047; --accent-glow: rgba(52, 211, 153, 0.56); --accent-soft: rgba(52, 211, 153, 0.18);
         }
         body.focus-mode[data-focus-theme="cosmic_violet"] {
-            --bg-main: #0c031c;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #6d28d9 0%, #260b52 60%, #080212 92%);
+            --bg-main: #0c031c; --bg-gradient: radial-gradient(circle at 50% 35%, #6d28d9 0%, #260b52 60%, #080212 92%);
             --accent: #c084fc; --accent-2: #f472b6; --accent-glow: rgba(192, 132, 252, 0.58); --accent-soft: rgba(192, 132, 252, 0.18);
         }
         body.focus-mode[data-focus-theme="rose_velvet"] {
-            --bg-main: #17040d;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #9d174d 0%, #3b071e 60%, #0f0208 92%);
+            --bg-main: #17040d; --bg-gradient: radial-gradient(circle at 50% 35%, #9d174d 0%, #3b071e 60%, #0f0208 92%);
             --accent: #fb7185; --accent-2: #fde68a; --accent-glow: rgba(251, 113, 133, 0.58); --accent-soft: rgba(251, 113, 133, 0.18);
         }
         body.focus-mode[data-focus-theme="obsidian_gold"] {
-            --bg-main: #050507;
-            --bg-gradient: radial-gradient(circle at 50% 35%, #3f3112 0%, #141218 60%, #030305 92%);
+            --bg-main: #050507; --bg-gradient: radial-gradient(circle at 50% 35%, #3f3112 0%, #141218 60%, #030305 92%);
             --accent: #fbbf24; --accent-2: #f8fafc; --accent-glow: rgba(251, 191, 36, 0.52); --accent-soft: rgba(251, 191, 36, 0.16);
         }
-        .focus-prayer-bar {
-            display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; padding-bottom: 2px;
-        }
+        .focus-prayer-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; padding-bottom: 2px; }
         .focus-prayer-bar::-webkit-scrollbar { display: none; }
         .focus-prayer-chip {
             flex-shrink: 0; padding: 5px 11px; border-radius: 999px; font-size: 0.70rem; font-weight: 700;
             border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: var(--accent-2); cursor: pointer;
         }
         .focus-prayer-chip.active { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
-        .focus-phase-row {
-            width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
-        }
-        .focus-phase-badge {
-            font-size: 0.69rem; font-weight: 800; color: var(--accent-2);
-            padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--glass-border);
-        }
-        .focus-sub-badge {
-            font-size: 0.69rem; font-weight: 800; color: var(--text-muted);
-            padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.06);
-        }
-        .focus-dua-scroll {
-            width: 100%; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-            display: block; padding: 4px 6px 10px; scrollbar-width: thin; scrollbar-color: var(--accent) rgba(255,255,255,0.08);
-        }
+        .focus-phase-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+        .focus-phase-badge { font-size: 0.69rem; font-weight: 800; color: var(--accent-2); padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--glass-border); }
+        .focus-sub-badge { font-size: 0.69rem; font-weight: 800; color: var(--text-muted); padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); }
+        .focus-dua-scroll { width: 100%; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: block; padding: 4px 6px 10px; scrollbar-width: thin; scrollbar-color: var(--accent) rgba(255,255,255,0.08); }
         .focus-dua-scroll::-webkit-scrollbar { width: 5px; }
         .focus-dua-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
-        .focus-dua-ar {
-            font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif;
-            font-size: clamp(1.04rem, 4.2vw, 1.38rem); font-weight: 800; line-height: 1.85; color: var(--text-main);
-            text-shadow: 0 2px 14px rgba(0,0,0,0.45); user-select: text; -webkit-user-select: text; word-break: break-word;
-        }
+        .focus-dua-ar { font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif; font-size: clamp(1.04rem, 4.2vw, 1.38rem); font-weight: 800; line-height: 1.85; color: var(--text-main); text-shadow: 0 2px 14px rgba(0,0,0,0.45); user-select: text; -webkit-user-select: text; word-break: break-word; }
         .focus-dua-ar.asma-big { font-size: clamp(2.0rem, 9.5vw, 2.85rem); line-height: 1.35; color: var(--accent-2); padding-top: 8px; }
         .focus-dua-ku { margin-top: 6px; font-size: 0.77rem; line-height: 1.55; color: var(--text-muted); }
 
@@ -440,7 +415,6 @@
         .footer-pill { padding: 4px 11px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: var(--text-main); }
         .footer-pill.brand { color: var(--accent); border-color: var(--glass-border); }
 
-
         .brand-link { cursor:pointer; border:1px solid var(--glass-border); background:rgba(255,255,255,.04); }
         .brand-link:focus-visible,.social-link:focus-visible { outline:2px solid var(--accent-2); outline-offset:3px; }
         .about-copy { font-size:.82rem; line-height:2; color:var(--text-main); white-space:normal; }
@@ -458,6 +432,19 @@
         .modal-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
         .modal-close-btn { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-main); font-size: 0.9rem; cursor: pointer; }
         .modal-body { flex: 1; overflow-y: auto; padding-left: 4px; }
+
+        /* Quran Modal Styles */
+        .quran-toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+        .quran-controls-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+        .quran-select { flex: 1; min-width: 170px; padding: 9px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.42); border: 1px solid var(--glass-border); color: var(--text-main); font-size: 0.82rem; font-family: inherit; }
+        .quran-meta-banner { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--accent-soft); border: 1px solid var(--glass-border); font-size: 0.74rem; color: var(--accent-2); margin-bottom: 10px; }
+        .quran-ayah-card { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 9px; }
+        .quran-ayah-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .quran-ayah-num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--glass-border); color: var(--accent-2); font-size: 0.74rem; font-weight: 800; }
+        .quran-ayah-ar { font-family: 'Amiri', 'Traditional Arabic', serif; font-weight: 700; line-height: 2.05; color: var(--text-main); text-align: right; user-select: text; -webkit-user-select: text; }
+        .quran-ayah-ku { margin-top: 6px; font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); user-select: text; -webkit-user-select: text; }
+        .quran-bismillah { text-align: center; font-family: 'Amiri', serif; font-size: 1.35rem; color: var(--accent-2); padding: 8px; margin-bottom: 10px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px dashed var(--glass-border); }
+
         .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); margin-bottom: 14px; }
         .tab-btn { padding: 8px 6px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); background: transparent; border: none; cursor: pointer; }
         .tab-btn.active { background: var(--accent); color: #020813; }
@@ -510,6 +497,14 @@
         <button id="focusBtn" class="mode-switch-pill glass" title="دۆخی دوعا" aria-label="Focus Dua Mode">
             <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-9a5.5 5.5 0 0 1 9-6 5.5 5.5 0 0 1 9 6c-2 4.5-9 9-9 9z"/></svg>
             <span>دۆخی دوعا</span>
+        </button>
+        <button id="quranBtn" class="mode-switch-pill glass quran-pill" title="قورئانی پیرۆز" aria-label="Quran Mode">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5c-2.5-1.5-5.5-1.8-8-1.2v14.4c2.5-.6 5.5-.3 8 1.2 2.5-1.5 5.5-1.8 8-1.2V3.8c-2.5-.6-5.5-.3-8 1.2z"/>
+                <line x1="12" y1="5" x2="12" y2="19.4"/>
+                <circle cx="12" cy="11.2" r="1.4" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>قورئان</span>
         </button>
         <button id="shareBtn" class="icon-btn glass" title="Share" aria-label="Share">
             <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
@@ -662,8 +657,36 @@
 
     <div id="toast" class="toast glass-strong"></div>
 
-    <!-- Modals -->
+    <!-- Quran Reader Modal -->
+    <div id="quranModal" class="modal-backdrop">
+        <div class="modal-card glass-strong" style="max-width:500px;height:88dvh;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:var(--accent-2);fill:none;stroke-width:2.2;">
+                        <path d="M12 5c-2.5-1.5-5.5-1.8-8-1.2v14.4c2.5-.6 5.5-.3 8 1.2 2.5-1.5 5.5-1.8 8-1.2V3.8c-2.5-.6-5.5-.3-8 1.2z"/>
+                        <line x1="12" y1="5" x2="12" y2="19.4"/>
+                    </svg>
+                    <span>قورئانی پیرۆز</span>
+                </div>
+                <button class="modal-close-btn" data-close="quranModal" aria-label="داخستن">✕</button>
+            </div>
+            <div class="quran-toolbar">
+                <div class="quran-controls-row">
+                    <select id="quranSurahSelect" class="quran-select" aria-label="هەڵبژاردنی سوورەت"></select>
+                    <button id="quranFontMinusBtn" type="button" class="secondary-btn" title="بچووککردنەوەی فۆنت">A-</button>
+                    <button id="quranFontPlusBtn" type="button" class="secondary-btn" title="گەورەکردنەوەی فۆنت">A+</button>
+                    <button id="quranBookmarkBtn" type="button" class="secondary-btn" title="گەڕانەوە بۆ دوایین خوێندنەوە">🔖</button>
+                </div>
+            </div>
+            <div id="quranMetaBanner" class="quran-meta-banner tabular">
+                <span id="quranSurahInfo">سوورەتی الفاتحة • ٧ ئایەت</span>
+                <button id="quranCopySurahBtn" type="button" class="secondary-btn" style="padding:4px 9px;font-size:0.72rem;">کۆپی سوورەت</button>
+            </div>
+            <div id="quranModalBody" class="modal-body"></div>
+        </div>
+    </div>
 
+    <!-- Modals -->
     <div id="registrationYearModal" class="modal-backdrop">
         <div class="modal-card glass-strong" style="max-width:380px;text-align:center;">
             <div class="modal-header"><div class="modal-title">بەخێربێیت بۆ بەرنامەکە</div></div>
@@ -1279,6 +1302,163 @@
             { id: 'obsidian_gold', name: 'ئۆبسیدیان و زێڕ' }
         ];
 
+        const QURAN_SURAHS = [
+            [1,'الفاتحة','مەککەیی',7],[2,'البقرة','مەدەنی',286],[3,'آل عمران','مەدەنی',200],[4,'النساء','مەدەنی',176],[5,'المائدة','مەدەنی',120],
+            [6,'الأنعام','مەککەیی',165],[7,'الأعراف','مەککەیی',206],[8,'الأنفال','مەدەنی',75],[9,'التوبة','مەدەنی',129],[10,'يونس','مەککەیی',109],
+            [11,'هود','مەککەیی',123],[12,'يوسف','مەککەیی',111],[13,'الرعد','مەدەنی',43],[14,'إبراهيم','مەککەیی',52],[15,'الحجر','مەککەیی',99],
+            [16,'النحل','مەککەیی',128],[17,'الإسراء','مەککەیی',111],[18,'الكهف','مەککەیی',110],[19,'مريم','مەککەیی',98],[20,'طه','مەککەیی',135],
+            [21,'الأنبياء','مەککەیی',112],[22,'الحج','مەدەنی',78],[23,'المؤمنون','مەککەیی',118],[24,'النور','مەدەنی',64],[25,'الفرقان','مەککەیی',77],
+            [26,'الشعراء','مەککەیی',227],[27,'النمل','مەککەیی',93],[28,'القصص','مەککەیی',88],[29,'العنكبوت','مەککەیی',69],[30,'الروم','مەککەیی',60],
+            [31,'لقمان','مەککەیی',34],[32,'السجدة','مەککەیی',30],[33,'الأحزاب','مەدەنی',73],[34,'سبأ','مەککەیی',54],[35,'فاطر','مەککەیی',45],
+            [36,'يس','مەککەیی',83],[37,'الصافات','مەککەیی',182],[38,'ص','مەککەیی',88],[39,'الزمر','مەککەیی',75],[40,'غافر','مەککەیی',85],
+            [41,'فصلت','مەککەیی',54],[42,'الشورى','مەککەیی',53],[43,'الزخرف','مەککەیی',89],[44,'الدخان','مەککەیی',59],[45,'الجاثية','مەککەیی',37],
+            [46,'الأحقاف','مەککەیی',35],[47,'محمد','مەدەنی',38],[48,'الفتح','مەدەنی',29],[49,'الحجرات','مەدەنی',18],[50,'ق','مەککەیی',45],
+            [51,'الذاريات','مەککەیی',60],[52,'الطور','مەککەیی',49],[53,'النجم','مەککەیی',62],[54,'القمر','مەککەیی',55],[55,'الرحمن','مەدەنی',78],
+            [56,'الواقعة','مەککەیی',96],[57,'الحديد','مەدەنی',29],[58,'المجادلة','مەدەنی',22],[59,'الحشر','مەدەنی',24],[60,'الممتحنة','مەدەنی',13],
+            [61,'الصف','مەدەنی',14],[62,'الجمعة','مەدەنی',11],[63,'المنافقون','مەدەنی',11],[64,'التغابن','مەککەیی',18],[65,'الطلاق','مەدەنی',12],
+            [66,'التحريم','مەدەنی',12],[67,'الملك','مەککەیی',30],[68,'القلم','مەککەیی',52],[69,'الحاقة','مەککەیی',52],[70,'المعارج','مەککەیی',44],
+            [71,'نوح','مەککەیی',28],[72,'الجن','مەککەیی',28],[73,'المزمل','مەککەیی',20],[74,'المدثر','مەککەیی',56],[75,'القيامة','مەککەیی',40],
+            [76,'الإنسان','مەدەنی',31],[77,'المرسلات','مەککەیی',50],[78,'النبأ','مەککەیی',40],[79,'النازعات','مەککەیی',46],[80,'عبس','مەککەیی',42],
+            [81,'التكوير','مەککەیی',29],[82,'الإنفطار','مەککەیی',19],[83,'المطففين','مەککەیی',36],[84,'الإنشقاق','مەککەیی',25],[85,'البروج','مەککەیی',22],
+            [86,'الطارق','مەککەیی',17],[87,'الأعلى','مەککەیی',19],[88,'الغاشية','مەککەیی',26],[89,'الفجر','مەککەیی',30],[90,'البلد','مەککەیی',20],
+            [91,'الشمس','مەککەیی',15],[92,'الليل','مەککەیی',21],[93,'الضحى','مەککەیی',11],[94,'الشرح','مەککەیی',8],[95,'التين','مەککەیی',8],
+            [96,'العلق','مەککەیی',19],[97,'القدر','مەککەیی',5],[98,'البينة','مەککەیی',8],[99,'الزلزلة','مەککەیی',8],[100,'العاديات','مەککەیی',11],
+            [101,'القارعة','مەککەیی',11],[102,'التكاثر','مەککەیی',8],[103,'العصر','مەککەیی',3],[104,'الهمزة','مەککەیی',9],[105,'الفيل','مەککەیی',5],
+            [106,'قريش','مەککەیی',4],[107,'الماعون','مەککەیی',7],[108,'الكوثر','مەککەیی',3],[109,'الكافرون','مەککەیی',6],[110,'النصر','مەککەیی',3],
+            [111,'المسد','مەککەیی',5],[112,'الإخلاص','مەککەیی',4],[113,'الفلق','مەککەیی',5],[114,'الناس','مەککەیی',6]
+        ];
+
+        const OFFLINE_QURAN_FALLBACK = {
+            1: [
+                'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+                'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ',
+                'الرَّحْمَٰنِ الرَّحِيمِ',
+                'مَالِكِ يَوْمِ الدِّينِ',
+                'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ',
+                'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+                'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'
+            ],
+            112: [
+                'قُلْ هُوَ اللَّهُ أَحَدٌ',
+                'اللَّهُ الصَّمَدُ',
+                'لَمْ يَلِدْ وَلَمْ يُولَدْ',
+                'وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ'
+            ],
+            113: [
+                'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ',
+                'مِنْ شَرِّ مَا خَلَقَ',
+                'وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ',
+                'وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ',
+                'وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ'
+            ],
+            114: [
+                'قُلْ أَعُوذُ بِرَبِّ النَّاسِ',
+                'مَلِكِ النَّاسِ',
+                'إِلَٰهِ النَّاسِ',
+                'مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ',
+                'الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ',
+                'مِنَ الْجِنَّةِ وَالنَّاسِ'
+            ]
+        };
+
+        const QURAN_PREFS_KEY = 'hama_rekan_quran_prefs_v1';
+        let quranPrefs = { surah: 1, fontSize: 1.32, cache: {} };
+        try {
+            const rawQ = JSON.parse(localStorage.getItem(QURAN_PREFS_KEY) || 'null');
+            if (rawQ && typeof rawQ === 'object') {
+                quranPrefs.surah = Math.min(114, Math.max(1, Number(rawQ.surah) || 1));
+                quranPrefs.fontSize = Math.min(2.1, Math.max(1.0, Number(rawQ.fontSize) || 1.32));
+                if (rawQ.cache && typeof rawQ.cache === 'object') quranPrefs.cache = rawQ.cache;
+            }
+        } catch (e) {}
+
+        function saveQuranPrefs() {
+            try {
+                const keys = Object.keys(quranPrefs.cache);
+                if (keys.length > 15) delete quranPrefs.cache[keys[0]];
+                localStorage.setItem(QURAN_PREFS_KEY, JSON.stringify(quranPrefs));
+            } catch (e) {}
+        }
+
+        let currentSurahVerses = [];
+        function initQuranSelect() {
+            const sel = document.getElementById('quranSurahSelect');
+            if (!sel || sel.options.length > 0) return;
+            QURAN_SURAHS.forEach(([num, name, place, count]) => {
+                const opt = document.createElement('option');
+                opt.value = String(num);
+                opt.textContent = `${num}. ${name} (${place} • ${count})`;
+                sel.appendChild(opt);
+            });
+            sel.value = String(quranPrefs.surah);
+        }
+
+        async function loadQuranSurah(surahNum) {
+            initQuranSelect();
+            const num = Math.min(114, Math.max(1, Number(surahNum) || 1));
+            quranPrefs.surah = num;
+            document.getElementById('quranSurahSelect').value = String(num);
+            saveQuranPrefs();
+
+            const meta = QURAN_SURAHS[num - 1] || QURAN_SURAHS[0];
+            document.getElementById('quranSurahInfo').textContent = `سوورەتی ${meta[1]} • ${meta[2]} • ${meta[3]} ئایەت`;
+
+            const body = document.getElementById('quranModalBody');
+            body.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:0.84rem;">بارکردنی ئایەتەکانی سوورەتی ${escapeHtml(meta[1])}...</div>`;
+
+            let verses = quranPrefs.cache[num];
+            if (!Array.isArray(verses) || verses.length === 0) {
+                try {
+                    const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.data && Array.isArray(data.data.ayahs)) {
+                            verses = data.data.ayahs.map(a => ({ numberInSurah: a.numberInSurah, text: a.text }));
+                            quranPrefs.cache[num] = verses;
+                            saveQuranPrefs();
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (!Array.isArray(verses) || verses.length === 0) {
+                const fallback = OFFLINE_QURAN_FALLBACK[num];
+                if (fallback) {
+                    verses = fallback.map((text, idx) => ({ numberInSurah: idx + 1, text }));
+                    showToast('دۆخی ئۆفلاین: سوورەتی پاشەکەوتکراو نمایش کرا');
+                } else {
+                    body.innerHTML = `<div class="quran-ayah-card" style="text-align:center;color:var(--text-muted);line-height:1.9;">بۆ کردنەوەی ئەم سوورەتە لە یەکەم جاردا پێویستت بە ئینتەرنێتە (پاشان بە شێوەی ئۆفلاین خەزن دەکرێت). سوورەتەکانی فاتیحە، ئیخلاص، فەلەق و ناس بەردەستن.</div>`;
+                    currentSurahVerses = [];
+                    return;
+                }
+            }
+
+            currentSurahVerses = verses;
+            const showBismillah = num !== 1 && num !== 9;
+            const bismillahHtml = showBismillah ? `<div class="quran-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>` : '';
+            const cardsHtml = verses.map(v => `
+                <article class="quran-ayah-card">
+                    <div class="quran-ayah-top">
+                        <span class="quran-ayah-num tabular">${v.numberInSurah}</span>
+                        <button type="button" class="secondary-btn quran-copy-ayah-btn" data-ayah="${escapeHtml(v.text)} (${meta[1]}:${v.numberInSurah})" style="padding:3px 9px;font-size:0.7rem;">کۆپی</button>
+                    </div>
+                    <div class="quran-ayah-ar" style="font-size:${quranPrefs.fontSize}rem;">${escapeHtml(v.text)}</div>
+                </article>
+            `).join('');
+
+            body.innerHTML = bismillahHtml + cardsHtml;
+            body.scrollTop = 0;
+
+            body.querySelectorAll('.quran-copy-ayah-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    try {
+                        await navigator.clipboard.writeText(btn.dataset.ayah);
+                        showToast('ئایەتەکە کۆپی کرا');
+                    } catch (e) {}
+                });
+            });
+        }
+
         function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]); }
 
         function renderPrayerBarAndModal() {
@@ -1315,11 +1495,9 @@
         function buildFocusTapSequence(catKey) {
             const cat = CATEGORY_DUAS[catKey] || CATEGORY_DUAS.oppressed;
 
-            // These three tabs are dedicated Sunnah adhkar lists, not the generic dua template.
             if (['morning_adhkar', 'evening_adhkar', 'sleep_adhkar'].includes(catKey)) {
                 const seq = [];
                 cat.special7.forEach(([ar, ku], i) => {
-                    // If the Sunnah wording specifies a repetition count, make every repetition a real tap.
                     const digitMap = { '٠': 0, '١': 1, '٢': 2, '٣': 3, '٤': 4, '٥': 5, '٦': 6, '٧': 7, '٨': 8, '٩': 9 };
                     const countMatch = ku.match(/([٠-٩0-9]+)\s*جار/);
                     const rawCount = countMatch ? countMatch[1].replace(/[٠-٩]/g, d => digitMap[d]) : '1';
@@ -1338,7 +1516,6 @@
                 return seq;
             }
 
-            // Keep the existing sequence and step count for every other dua category.
             const seq = [];
             for (let i = 1; i <= 7; i++) seq.push({ phase: '١. ناوی خودای گەورە', sub: `${i} / 7`, ar: 'اللَّهُ', ku: 'حەوت جار ناوی پیرۆزی الله بە دڵ و خشوعەوە بخوێنە', isBig: true });
             seq.push({ phase: '٢. سوپاس و ستایشی خوا', sub: '1 / 1', ar: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ كَمَا يُحِبُّ رَبُّنَا وَيَرْضَى.', ku: 'ستایش و سوپاسی خوای گەورە پێش دەستپێکردنی دوعاکان' });
@@ -1637,66 +1814,18 @@
         }
 
         const FOCUS_COMPLETION_QUOTES = {
-            oppressed: {
-                ar: 'يَا عِبَادِي، إِنِّي حَرَّمْتُ الظُّلْمَ عَلَىٰ نَفْسِي، وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا، فَلَا تَظَالَمُوا',
-                ku: 'خوای گەورە لە فەرموودەی قودسیدا دەفەرموێت: ئەی بەندەکانم، من ستەمم لەسەر خۆم حەرام کردووە و لە نێوان ئێوەش حەرامم کردووە؛ کەواتە ستەم لە یەکتر مەکەن. مافت بە ئارامی بسپێرە بە خوای دادوەر.',
-                source: 'فەرموودەی قودسی — صحیح مسلم، ٢٥٧٧'
-            },
-            betrayal: {
-                ar: 'إِنَّ اللَّهَ يُدَافِعُ عَنِ الَّذِينَ آمَنُوا',
-                ku: 'خوا بەرگری لە باوەڕداران دەکات. خیانەتی کەسێک بەهای ڕاستگۆیی و پاکی تۆ کەم ناکاتەوە.',
-                source: 'قورئانی پیرۆز — الحج ٢٢:٣٨'
-            },
-            broken_vow: {
-                ar: 'وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا',
-                ku: 'بەڵێن و پەیمان بەرپرسیارییەتی هەیە. تۆ دەتوانیت دڵت بە خوا بسپێریت و بە حیکمەت هەنگاو بنێیت.',
-                source: 'قورئانی پیرۆز — الإسراء ١٧:٣٤'
-            },
-            morning_adhkar: {
-                ar: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',
-                ku: 'بەیانییەکەت بە یادکردنی خوا دەست پێ بکە؛ یادکردنی خوا دڵ ئارام دەکات و سوپاسگوزاری ڕووناکی ڕۆژەکەتە.',
-                source: 'قورئانی پیرۆز — البقرة ٢:١٥٢'
-            },
-            evening_adhkar: {
-                ar: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
-                ku: 'بە یادکردنی خوا دڵەکان ئارام دەگرن. ئەم ئێوارەیە بە ئارامی و هیوا کۆتایی پێبهێنە.',
-                source: 'قورئانی پیرۆز — الرعد ١٣:٢٨'
-            },
-            sleep_adhkar: {
-                ar: 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا',
-                ku: 'شەوت بە سپاردنی خۆت بە خوا تەواو بکە؛ ئەوەی خەوی پێ دەچێت و بەیانی هەڵدەستێنێتەوە، لە ژێر پاراستنی خوایە.',
-                source: 'فەرموودەی پێغەمبەر ﷺ — صحیح البخاری'
-            },
-            sick: {
-                ar: 'وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ',
-                ku: 'کاتێک نەخۆش دەبم، ئەوە خوايە شیفام دەدات. لەگەڵ دوعا، چارەسەری پزیشکی و هۆکارە ڕەواکانیش بگرەبەر.',
-                source: 'قورئانی پیرۆز — الشعراء ٢٦:٨٠'
-            },
-            rizq: {
-                ar: 'وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ',
-                ku: 'هەرکەسێک تەقوای خوا بگرێت، خوا دەرچوونێکی بۆ دەکات و لە شوێنێکەوە ڕزقی دەدات کە پێشبینی ناکات.',
-                source: 'قورئانی پیرۆز — الطلاق ٦٥:٢–٣'
-            },
-            rain_thunder: {
-                ar: 'وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِنْ بَعْدِ مَا قَنَطُوا وَيَنْشُرُ رَحْمَتَهُ',
-                ku: 'ئەوە خوايە باران دادەبەزێنێت دوای ئەوەی خەڵک بێهیوا دەبن، و ڕەحمەتی خۆی بڵاو دەکاتەوە.',
-                source: 'قورئانی پیرۆز — الشورى ٤٢:٢٨'
-            },
-            istikhara_hajah: {
-                ar: 'وَعَسَىٰ أَنْ تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَكُمْ',
-                ku: 'ڕەنگە شتێکتان پێ ناخۆش بێت و ئەوە بۆتان خێر بێت؛ داوای هیدایەت و هەڵبژاردنی خێر لە خوا بکە.',
-                source: 'قورئانی پیرۆز — البقرة ٢:٢١٦'
-            },
-            mercy_need: {
-                ar: 'وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ',
-                ku: 'ڕەحمەتی خوا هەموو شتێکی گرتووەتەوە؛ بە هیوا و دڵنیایی داوای ڕەحمەت و فەرەج بکە.',
-                source: 'قورئانی پیرۆز — الأعراف ٧:١٥٦'
-            },
-            default: {
-                ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-                ku: 'لەگەڵ هەر تەنگانەیەک ئاسانی هەیە. بە هیوا و ئارامی بەردەوام بە.',
-                source: 'قورئانی پیرۆز — الشرح ٩٤:٦'
-            }
+            oppressed: { ar: 'يَا عِبَادِي، إِنِّي حَرَّمْتُ الظُّلْمَ عَلَىٰ نَفْسِي، وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا، فَلَا تَظَالَمُوا', ku: 'خوای گەورە لە فەرموودەی قودسیدا دەفەرموێت: ئەی بەندەکانم، من ستەمم لەسەر خۆم حەرام کردووە و لە نێوان ئێوەش حەرامم کردووە؛ کەواتە ستەم لە یەکتر مەکەن. مافت بە ئارامی بسپێرە بە خوای دادوەر.', source: 'فەرموودەی قودسی — صحیح مسلم، ٢٥٧٧' },
+            betrayal: { ar: 'إِنَّ اللَّهَ يُدَافِعُ عَنِ الَّذِينَ آمَنُوا', ku: 'خوا بەرگری لە باوەڕداران دەکات. خیانەتی کەسێک بەهای ڕاستگۆیی و پاکی تۆ کەم ناکاتەوە.', source: 'قورئانی پیرۆز — الحج ٢٢:٣٨' },
+            broken_vow: { ar: 'وَأَوْفُوا بِالْعَهْدِ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا', ku: 'بەڵێن و پەیمان بەرپرسیارییەتی هەیە. تۆ دەتوانیت دڵت بە خوا بسپێریت و بە حیکمەت هەنگاو بنێیت.', source: 'قورئانی پیرۆز — الإسراء ١٧:٣٤' },
+            morning_adhkar: { ar: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ', ku: 'بەیانییەکەت بە یادکردنی خوا دەست پێ بکە؛ یادکردنی خوا دڵ ئارام دەکات و سوپاسگوزاری ڕووناکی ڕۆژەکەتە.', source: 'قورئانی پیرۆز — البقرة ٢:١٥٢' },
+            evening_adhkar: { ar: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', ku: 'بە یادکردنی خوا دڵەکان ئارام دەگرن. ئەم ئێوارەیە بە ئارامی و هیوا کۆتایی پێبهێنە.', source: 'قورئانی پیرۆز — الرعد ١٣:٢٨' },
+            sleep_adhkar: { ar: 'اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا', ku: 'شەوت بە سپاردنی خۆت بە خوا تەواو بکە؛ ئەوەی خەوی پێ دەچێت و بەیانی هەڵدەستێنێتەوە، لە ژێر پاراستنی خوایە.', source: 'فەرموودەی پێغەمبەر ﷺ — صحیح البخاری' },
+            sick: { ar: 'وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ', ku: 'کاتێک نەخۆش دەبم، ئەوە خوايە شیفام دەدات. لەگەڵ دوعا، چارەسەری پزیشکی و هۆکارە ڕەواکانیش بگرەبەر.', source: 'قورئانی پیرۆز — الشعراء ٢٦:٨٠' },
+            rizq: { ar: 'وَمَنْ يَتَّقِ اللَّهَ يَجْعَلْ لَهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ', ku: 'هەرکەسێک تەقوای خوا بگرێت، خوا دەرچوونێکی بۆ دەکات و لە شوێنێکەوە ڕزقی دەدات کە پێشبینی ناکات.', source: 'قورئانی پیرۆز — الطلاق ٦٥:٢–٣' },
+            rain_thunder: { ar: 'وَهُوَ الَّذِي يُنَزِّلُ الْغَيْثَ مِنْ بَعْدِ مَا قَنَطُوا وَيَنْشُرُ رَحْمَتَهُ', ku: 'ئەوە خوايە باران دادەبەزێنێت دوای ئەوەی خەڵک بێهیوا دەبن، و ڕەحمەتی خۆی بڵاو دەکاتەوە.', source: 'قورئانی پیرۆز — الشورى ٤٢:٢٨' },
+            istikhara_hajah: { ar: 'وَعَسَىٰ أَنْ تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَكُمْ', ku: 'ڕەنگە شتێکتان پێ ناخۆش بێت و ئەوە بۆتان خێر بێت؛ داوای هیدایەت و هەڵبژاردنی خێر لە خوا بکە.', source: 'قورئانی پیرۆز — البقرة ٢:٢١٦' },
+            mercy_need: { ar: 'وَرَحْمَتِي وَسِعَتْ كُلَّ شَيْءٍ', ku: 'ڕەحمەتی خوا هەموو شتێکی گرتووەتەوە؛ بە هیوا و دڵنیایی داوای ڕەحمەت و فەرەج بکە.', source: 'قورئانی پیرۆز — الأعراف ٧:١٥٦' },
+            default: { ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', ku: 'لەگەڵ هەر تەنگانەیەک ئاسانی هەیە. بە هیوا و ئارامی بەردەوام بە.', source: 'قورئانی پیرۆز — الشرح ٩٤:٦' }
         };
 
         function showFocusCompletion(catKey) {
@@ -1872,6 +2001,33 @@
             buildThemeButtons('settingsThemeGrid');
         }
 
+        // Quran Event Listeners
+        document.getElementById('quranBtn').addEventListener('click', () => {
+            openModal('quranModal');
+            loadQuranSurah(quranPrefs.surah);
+        });
+        document.getElementById('quranSurahSelect').addEventListener('change', (e) => loadQuranSurah(e.target.value));
+        document.getElementById('quranFontPlusBtn').addEventListener('click', () => {
+            quranPrefs.fontSize = Math.min(2.1, +(quranPrefs.fontSize + 0.14).toFixed(2));
+            saveQuranPrefs();
+            document.querySelectorAll('.quran-ayah-ar').forEach(el => { el.style.fontSize = `${quranPrefs.fontSize}rem`; });
+        });
+        document.getElementById('quranFontMinusBtn').addEventListener('click', () => {
+            quranPrefs.fontSize = Math.max(1.0, +(quranPrefs.fontSize - 0.14).toFixed(2));
+            saveQuranPrefs();
+            document.querySelectorAll('.quran-ayah-ar').forEach(el => { el.style.fontSize = `${quranPrefs.fontSize}rem`; });
+        });
+        document.getElementById('quranBookmarkBtn').addEventListener('click', () => {
+            loadQuranSurah(quranPrefs.surah);
+            showToast(`دوایین سوورەت: ${QURAN_SURAHS[quranPrefs.surah - 1]?.[1] || 'الفاتحة'}`);
+        });
+        document.getElementById('quranCopySurahBtn').addEventListener('click', async () => {
+            if (!currentSurahVerses.length) return;
+            const meta = QURAN_SURAHS[quranPrefs.surah - 1] || QURAN_SURAHS[0];
+            const text = `سوورەتی ${meta[1]}\n\n` + currentSurahVerses.map(v => `${v.text} (${v.numberInSurah})`).join('\n');
+            try { await navigator.clipboard.writeText(text); showToast('تەواوی سوورەتەکە کۆپی کرا'); } catch (e) {}
+        });
+
         document.getElementById('focusBtn').addEventListener('click', () => { state.focusMode = true; renderMain(); });
         document.getElementById('focusExitBtn').addEventListener('click', () => { state.focusMode = false; renderMain(); });
         document.getElementById('focusColorBtn').addEventListener('click', () => {
@@ -2033,8 +2189,6 @@
             else if (e.code === 'Backspace' || e.key === 'z' || e.key === 'Z') { e.preventDefault(); undoCount(); }
         });
 
-
-        // ساڵی دەستپێک: تەنها یەکجار لە هەر مۆبایل/وێبگەڕێکدا تۆمار دەکرێت.
         const REGISTRATION_YEAR_KEY = 'hama_rekan_registration_year_v1';
         function setupRegistrationYear() {
             const select = document.getElementById('registrationYearSelect');
@@ -2071,6 +2225,7 @@
         buildThemeButtons('settingsThemeGrid');
         buildThemeButtons('focusThemeGrid');
         renderPrayerBarAndModal();
+        initQuranSelect();
         renderMain();
         setupRegistrationYear();
     </script>
